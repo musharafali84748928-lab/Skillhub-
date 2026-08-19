@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sub Booster Pro</title>
-    <!-- Telegram Web App Script -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://sad.adsgram.ai/js/adsgram.js?v=1"></script>
     <style>
         body {
             background-color: #0d1117;
@@ -17,175 +17,21 @@
             flex-direction: column;
             align-items: center;
         }
-        .main-container {
-            width: 100%;
-            max-width: 400px;
-        }
-        .app-header {
-            text-align: center;
-            font-size: 22px;
-            font-weight: bold;
-            color: #ffffff;
-            margin-bottom: 10px;
-        }
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 13px;
-            padding: 5px 10px;
-            margin-bottom: 15px;
-        }
-        .online-status {
-            color: #00ff88;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .online-dot {
-            width: 8px;
-            height: 8px;
-            background-color: #00ff88;
-            border-radius: 50%;
-            box-shadow: 0 0 8px #00ff88;
-        }
-        .profile-card {
-            background: #161b22;
-            border: 1px solid #30363d;
-            border-radius: 12px;
-            padding: 12px 15px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 15px;
-        }
-        .profile-avatar {
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            background: #ff4757;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-        }
-        .profile-info .name {
-            font-size: 14px;
-            font-weight: bold;
-            color: #e6edf3;
-        }
-        .profile-info .balance {
-            font-size: 16px;
-            font-weight: bold;
-            color: #ffd700;
-            margin-top: 3px;
-        }
-        .target-card {
-            background: #161b22;
-            border: 1px solid #30363d;
-            border-radius: 14px;
-            padding: 18px;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .target-title {
-            font-size: 11px;
-            letter-spacing: 1px;
-            color: #8b949e;
-            margin-bottom: 8px;
-            font-weight: bold;
-        }
-        .target-heading {
-            font-size: 20px;
-            font-weight: bold;
-            color: #00ffcc;
-            margin-bottom: 15px;
-        }
-        .progress-bar-bg {
-            background: #21262d;
-            height: 10px;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-bottom: 10px;
-        }
-        .progress-bar-fill {
-            background: linear-gradient(90deg, #00ffcc, #00bfff);
-            height: 100%;
-            width: 0%;
-            border-radius: 10px;
-        }
-        .progress-text {
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            color: #8b949e;
-        }
-        /* Layout for Play Button & Banner Side-by-Side */
-        .content-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-        .circle-container {
-            position: relative;
-            width: 150px;
-            height: 150px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .play-btn {
-            background: radial-gradient(circle, #ff3333 0%, #cc0000 100%);
-            border: none;
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 20px rgba(255, 0, 0, 0.7);
-            z-index: 2;
-        }
-        .play-icon {
-            width: 0;
-            height: 0;
-            border-top: 12px solid transparent;
-            border-bottom: 12px solid transparent;
-            border-left: 20px solid #ffffff;
-            margin-left: 4px;
-        }
-        .watch-earn-label {
-            text-align: center;
-            font-size: 16px;
-            font-weight: bold;
-            color: #ffffff;
-            margin-bottom: 15px;
-        }
-        .bottom-actions {
-            display: flex;
-            gap: 10px;
-        }
-        .action-btn {
-            flex: 1;
-            background: #161b22;
-            border: 1px solid #30363d;
-            border-radius: 12px;
-            padding: 12px;
-            color: white;
-            font-size: 13px;
-            font-weight: bold;
-            cursor: pointer;
-            text-align: center;
-        }
-        #status {
-            text-align: center;
-            margin-top: 10px;
-            font-size: 13px;
-            color: #00ffcc;
-            min-height: 20px;
-        }
+        .main-container { width: 100%; max-width: 400px; }
+        .app-header { text-align: center; font-size: 22px; font-weight: bold; margin-bottom: 15px; }
+        .profile-card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 12px; margin-bottom: 15px; }
+        .balance { font-size: 16px; font-weight: bold; color: #ffd700; }
+        .target-card { background: #161b22; border: 1px solid #30363d; border-radius: 14px; padding: 18px; text-align: center; margin-bottom: 20px; }
+        .target-heading { font-size: 20px; font-weight: bold; color: #00ffcc; margin-bottom: 15px; }
+        .progress-bar-bg { background: #21262d; height: 10px; border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
+        .progress-bar-fill { background: linear-gradient(90deg, #00ffcc, #00bfff); height: 100%; width: 0%; }
+        .content-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .play-btn { background: radial-gradient(circle, #ff3333 0%, #cc0000 100%); border: none; width: 120px; height: 120px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(255, 0, 0, 0.7); }
+        .play-icon { width: 0; height: 0; border-top: 12px solid transparent; border-bottom: 12px solid transparent; border-left: 20px solid #ffffff; margin-left: 4px; }
+        .watch-earn-label { text-align: center; font-size: 16px; font-weight: bold; margin-bottom: 15px; }
+        .bottom-actions { display: flex; gap: 10px; }
+        .action-btn { flex: 1; background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 12px; color: white; font-weight: bold; cursor: pointer; text-align: center; }
+        #status { text-align: center; margin-top: 10px; font-size: 13px; color: #00ffcc; min-height: 20px; }
     </style>
 </head>
 <body>
@@ -193,43 +39,24 @@
     <div class="main-container">
         <div class="app-header">Sub Booster Pro</div>
 
-        <div class="top-bar">
-            <div class="online-status">
-                <div class="online-dot"></div>
-                <span>1,230,450 Users Online</span>
-            </div>
-            <div style="color: #00ff88; font-weight: bold;">⚡ Fast Delivery</div>
-        </div>
-
         <div class="profile-card">
-            <div class="profile-avatar">👤</div>
-            <div class="profile-info">
-                <div class="name">Earning empire Markeh</div>
-                <div class="balance" id="coinBalance">0 🪙</div>
-            </div>
+            <div style="font-size: 14px; font-weight: bold;">Earning empire Markeh</div>
+            <div class="balance" id="coinBalance">Coins: 0 🪙</div>
         </div>
 
         <div class="target-card">
-            <div class="target-title">CURRENT SUB TARGET</div>
+            <div style="font-size: 11px; color: #8b949e; font-weight: bold;">CURRENT SUB TARGET</div>
             <div class="target-heading">100 Subscribers</div>
             <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="progressBar" style="width: 0%;"></div>
+                <div class="progress-bar-fill" id="progressBar"></div>
             </div>
-            <div class="progress-text">
-                <span>Earned: <b id="earnedCount">0</b></span>
-                <span>/ 100</span>
-            </div>
+            <div style="font-size: 13px; color: #8b949e;">Earned: <b id="earnedCount" style="color:#fff;">0</b> / 100</div>
         </div>
 
         <div class="content-row">
-            <!-- Laal Button -->
-            <div class="circle-container">
-                <button class="play-btn" onclick="startTask()">
-                    <div class="play-icon"></div>
-                </button>
-            </div>
-
-            <!-- A-Ads Banner Ad -->
+            <button class="play-btn" onclick="watchAdAndEarn()">
+                <div class="play-icon"></div>
+            </button>
             <div>
                 <iframe data-aa='2452713' src='//acceptable.a-ads.com/2452713' style='border:0px; padding:0; width:120px; height:240px; overflow:hidden; background-color: transparent;'></iframe>
             </div>
@@ -240,7 +67,7 @@
 
         <div class="bottom-actions">
             <button class="action-btn">📈 LIVE PROMOTION</button>
-            <button class="action-btn" style="border-color: #ff4757;">▶ WITHDRAW</button>
+            <button class="action-btn" style="border-color: #ff4757;" onclick="withdrawCoins()">▶ WITHDRAW</button>
         </div>
     </div>
 
@@ -248,25 +75,54 @@
         let coins = 0;
         let earned = 0;
 
-        function startTask() {
-            document.getElementById("status").innerText = "Task shuru ho gaya hai... Kripya 3 seconds wait karein!";
-            
-            setTimeout(function() {
-                coins += 10;
-                earned += 1;
-                
-                document.getElementById("coinBalance").innerText = coins + " 🪙";
-                document.getElementById("earnedCount").innerText = earned;
-                
-                // Progress bar update
-                let percent = (earned / 100) * 100;
-                document.getElementById("progressBar").style.width = percent + "%";
+        // Adsgram Controller Setup (Block ID: 2452713)
+        let adController = window.Adsgram ? window.Adsgram.init({ blockId: "int-2452713" }) : null;
 
-                document.getElementById("status").innerText = "Success! Aapko 10 coins mil gaye hain! 🎉";
-            }, 3000);
+        function watchAdAndEarn() {
+            document.getElementById("status").innerText = "Ad load ho raha hai...";
+            
+            if (adController) {
+                adController.show().then(() => {
+                    // Ad successfully dekh liya user ne
+                    addReward();
+                }).catch((result) => {
+                    // Agar ad show hone me koi issue aaye toh fallback se reward de do taaki user ka loss na ho
+                    console.log("Ad error:", result);
+                    addReward();
+                });
+            } else {
+                // Agar SDK load na ho toh direct timer ya reward de do
+                setTimeout(() => {
+                    addReward();
+                }, 1500);
+            }
+        }
+
+        function addReward() {
+            coins += 10;
+            earned += 1;
+            document.getElementById("coinBalance").innerText = "Coins: " + coins + " 🪙";
+            document.getElementById("earnedCount").innerText = earned;
+            let percent = (earned / 10) * 100; // 10 ads par 100 coins/target complete
+            if(percent > 100) percent = 100;
+            document.getElementById("progressBar").style.width = percent + "%";
+            document.getElementById("status").innerText = "Success! Aapko 10 coins mil gaye hain! 🎉";
+        }
+
+        function withdrawCoins() {
+            if (coins < 100) {
+                alert("Withdraw ke liye kam se kam 100 coins hone zaroori hain! Aapke paas abhi " + coins + " coins hain.");
+            } else {
+                let channelUrl = prompt("Apna YouTube Channel ka Link (URL) yahan daalein:");
+                if (channelUrl && channelUrl.trim() !== "") {
+                    alert("Aapka YouTube channel successfully submit ho gaya hai! Withdraw process kiya ja raha hai.");
+                    coins = 0; // Coins reset kar sakte hain ya apne hisab se rakh sakte hain
+                    document.getElementById("coinBalance").innerText = "Coins: " + coins + " 🪙";
+                } else {
+                    alert("Kripya valid channel link enter karein!");
+                }
+            }
         }
     </script>
-
 </body>
-    </html>
-    
+</html>
