@@ -1,128 +1,554 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sub Booster Pro</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script src="https://sad.adsgram.ai/js/adsgram.js?v=1"></script>
+    <title>SkillHub - Learn & Earn</title>
     <style>
-        body {
-            background-color: #0d1117;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .main-container { width: 100%; max-width: 400px; }
-        .app-header { text-align: center; font-size: 22px; font-weight: bold; margin-bottom: 15px; }
-        .profile-card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 12px; margin-bottom: 15px; }
-        .balance { font-size: 16px; font-weight: bold; color: #ffd700; }
-        .target-card { background: #161b22; border: 1px solid #30363d; border-radius: 14px; padding: 18px; text-align: center; margin-bottom: 20px; }
-        .target-heading { font-size: 20px; font-weight: bold; color: #00ffcc; margin-bottom: 15px; }
-        .progress-bar-bg { background: #21262d; height: 10px; border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
-        .progress-bar-fill { background: linear-gradient(90deg, #00ffcc, #00bfff); height: 100%; width: 0%; }
-        .content-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .play-btn { background: radial-gradient(circle, #ff3333 0%, #cc0000 100%); border: none; width: 120px; height: 120px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(255, 0, 0, 0.7); }
-        .play-icon { width: 0; height: 0; border-top: 12px solid transparent; border-bottom: 12px solid transparent; border-left: 20px solid #ffffff; margin-left: 4px; }
-        .watch-earn-label { text-align: center; font-size: 16px; font-weight: bold; margin-bottom: 15px; }
-        .bottom-actions { display: flex; gap: 10px; }
-        .action-btn { flex: 1; background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 12px; color: white; font-weight: bold; cursor: pointer; text-align: center; }
-        #status { text-align: center; margin-top: 10px; font-size: 13px; color: #00ffcc; min-height: 20px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #0f0c20; color: #ffffff; line-height: 1.6; }
+        
+        /* Header */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: #181335; border-bottom: 1px solid #2a2356; }
+        .logo { font-size: 22px; font-weight: bold; background: linear-gradient(45deg, #a855f7, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* General Layout */
+        .hero { padding: 30px 20px; text-align: center; }
+        .hero h1 { font-size: 24px; margin-bottom: 10px; }
+        .hero h1 span { color: #ec4899; }
+        .hero p { color: #b3b3b3; font-size: 13px; }
+        
+        .packages { padding: 20px; }
+        .section-title { text-align: center; margin-bottom: 20px; font-size: 18px; }
+        .card { background: #1c163a; border-radius: 12px; padding: 15px; margin-bottom: 15px; border: 1px solid #332a63; }
+        .card-header { background: #2d225c; height: 90px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; color: #a855f7; margin-bottom: 12px; }
+        .price-box { display: flex; justify-content: space-between; align-items: center; }
+        .price { font-size: 18px; font-weight: bold; color: #22c55e; }
+        .mrp { text-decoration: line-through; color: #888; font-size: 13px; }
+        .btn-buy { background: linear-gradient(45deg, #c084fc, #db2777); color: white; border: none; padding: 8px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+
+        /* Modal Overlay */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; z-index: 1000; overflow-y: auto; padding: 20px 0; }
+        .modal-content { background: #1c163a; padding: 20px; border-radius: 12px; max-width: 350px; width: 90%; border: 1px solid #a855f7; position: relative; text-align: center; }
+        .close-btn { position: absolute; top: 10px; right: 15px; font-size: 22px; color: #fff; cursor: pointer; }
+        
+        /* Form Inputs */
+        .form-group { text-align: left; margin-bottom: 10px; }
+        .form-group label { display: block; font-size: 11px; color: #ccc; margin-bottom: 3px; }
+        .form-group input { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #332a63; background: #0f0c20; color: #fff; font-size: 12px; }
+        .btn-submit { width: 100%; background: linear-gradient(45deg, #a855f7, #ec4899); color: white; border: none; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+
+        /* Payment Details */
+        .qr-img { width: 170px; border-radius: 8px; margin: 10px 0; border: 2px solid #a855f7; background: #fff; }
+        .upi-box { background: #2d225c; padding: 8px; border-radius: 6px; font-size: 13px; margin: 10px 0; color: #facc15; font-weight: bold; }
+
+        /* User Dashboard Styling */
+        #dashboardPage, #adminLoginPage, #adminPanelPage { display: none; padding: 20px; }
+        .dash-card { background: #1c163a; padding: 15px; border-radius: 10px; margin-bottom: 15px; border: 1px solid #332a63; }
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .stat-box { background: #2d225c; padding: 12px; border-radius: 8px; text-align: center; }
+        .stat-box h4 { font-size: 12px; color: #aaa; }
+        .stat-box p { font-size: 16px; font-weight: bold; color: #22c55e; margin-top: 4px; }
+        .course-item { background: #0f0c20; padding: 12px; border-radius: 8px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; }
+
+        /* Footer */
+        footer { background: #0a0817; text-align: center; padding: 15px; border-top: 1px solid #1c163a; color: #777; font-size: 12px; margin-top: 20px; }
     </style>
 </head>
 <body>
 
-    <div class="main-container">
-        <div class="app-header">Sub Booster Pro</div>
+    <header>
+        <div class="logo">SkillHub</div>
+        <div>👤 ☰</div>
+    </header>
 
-        <div class="profile-card">
-            <div style="font-size: 14px; font-weight: bold;">Earning empire Markeh</div>
-            <div class="balance" id="coinBalance">Coins: 0 🪙</div>
-        </div>
+    <!-- HOMEPAGE -->
+    <div id="homePage">
+        <section class="hero">
+            <h1>Discover Our Journey Of <span>Growth</span></h1>
+            <p>SkillHub par affordable price mein skills seekhein aur earning shuru karein.</p>
+        </section>
 
-        <div class="target-card">
-            <div style="font-size: 11px; color: #8b949e; font-weight: bold;">CURRENT SUB TARGET</div>
-            <div class="target-heading">100 Subscribers</div>
-            <div class="progress-bar-bg">
-                <div class="progress-bar-fill" id="progressBar"></div>
+        <section class="packages">
+            <h2 class="section-title">Choose Course Package</h2>
+
+            <div class="card">
+                <div class="card-header">Skill Starter</div>
+                <div class="price-box">
+                    <div><span class="price">₹99</span> <span class="mrp">₹499</span></div>
+                    <button class="btn-buy" onclick="startFlow('Skill Starter', '99')">Buy Now</button>
+                </div>
             </div>
-            <div style="font-size: 13px; color: #8b949e;">Earned: <b id="earnedCount" style="color:#fff;">0</b> / 100</div>
+
+            <div class="card">
+                <div class="card-header">Skill Pro</div>
+                <div class="price-box">
+                    <div><span class="price">₹199</span> <span class="mrp">₹999</span></div>
+                    <button class="btn-buy" onclick="startFlow('Skill Pro', '199')">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Skill Master</div>
+                <div class="price-box">
+                    <div><span class="price">₹202</span> <span class="mrp">₹2,999</span></div>
+                    <button class="btn-buy" onclick="startFlow('Skill Master', '202')">Buy Now</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Skill Empire</div>
+                <div class="price-box">
+                    <div><span class="price">₹410</span> <span class="mrp">₹5,999</span></div>
+                    <button class="btn-buy" onclick="startFlow('Skill Empire', '410')">Buy Now</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- USER DASHBOARD -->
+    <div id="dashboardPage">
+        <div class="dash-card">
+            <h3>Welcome, <span id="dashUserName" style="color: #ec4899;">User</span> 👋</h3>
+            <p style="font-size: 12px; color: #aaa;">Status: <b style="color: #22c55e;">Active Member</b></p>
         </div>
 
-        <div class="content-row">
-            <button class="play-btn" onclick="watchAdAndEarn()">
-                <div class="play-icon"></div>
-            </button>
-            <div>
-                <iframe data-aa='2452713' src='//acceptable.a-ads.com/2452713' style='border:0px; padding:0; width:120px; height:240px; overflow:hidden; background-color: transparent;'></iframe>
+        <div class="dash-card">
+            <h4>Earning Overview</h4>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <h4>Total Earnings</h4>
+                    <p id="totalEarning">₹0.00</p>
+                </div>
+                <div class="stat-box">
+                    <h4>Today Earning</h4>
+                    <p id="todayEarning">₹0.00</p>
+                </div>
             </div>
         </div>
 
-        <div class="watch-earn-label">Watch & Earn</div>
-        <div id="status"></div>
+        <!-- WITHDRAWAL REQUEST SECTION -->
+        <div class="dash-card">
+            <h4 style="color: #facc15;">Withdraw Earnings</h4>
+            <div class="form-group" style="margin-top: 10px;">
+                <label>Amount (Min. ₹100)</label>
+                <input type="number" id="withdrawAmount" placeholder="Enter amount">
+            </div>
+            <div class="form-group">
+                <label>UPI ID (For Payment)</label>
+                <input type="text" id="withdrawUpi" placeholder="e.g. yourname@upi">
+            </div>
+            <button class="btn-submit" onclick="requestWithdrawal()" style="background: linear-gradient(45deg, #22c55e, #16a34a);">Request Withdrawal</button>
+        </div>
 
-        <div class="bottom-actions">
-            <button class="action-btn">📈 LIVE PROMOTION</button>
-            <button class="action-btn" style="border-color: #ff4757;" onclick="withdrawCoins()">▶ WITHDRAW</button>
+        <div class="dash-card">
+            <h4>My Courses (<span id="dashPkgName">Package</span>)</h4>
+            <div class="course-item">
+                <div>
+                    <b style="font-size: 13px;">Canva & Video Editing</b>
+                    <p style="font-size: 10px; color: #888;">Module 1</p>
+                </div>
+                <button style="background: #a855f7; color: white; border: none; padding: 5px 10px; border-radius: 4px; font-size: 11px;">Watch</button>
+            </div>
+        </div>
+
+        <div class="dash-card">
+            <h4>Your Referral Link</h4>
+            <input type="text" id="userRefLink" value="https://skillhub-f5257.web.app/ref=USER123" readonly style="width: 100%; padding: 8px; margin-top: 8px; background: #0f0c20; border: 1px solid #332a63; color: #facc15; font-size: 11px; border-radius: 5px;">
+        </div>
+
+        <button class="btn-submit" onclick="logout()" style="background: #ef4444;">Logout</button>
+    </div>
+
+    <!-- POPUP MODAL -->
+    <div class="modal" id="mainModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+
+            <!-- STEP 1: Registration Form -->
+            <div id="stepRegistration">
+                <h3 style="margin-bottom: 12px; color: #a855f7; font-size: 16px;">User Registration</h3>
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" id="regFirstName" placeholder="Enter first name">
+                </div>
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" id="regLastName" placeholder="Enter last name">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="regEmail" placeholder="Enter email">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="number" id="regPhone" placeholder="Enter phone number">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" placeholder="Create password">
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <input type="text" id="regAddress" placeholder="Enter full address">
+                </div>
+                <div class="form-group">
+                    <label>Referral Code (Optional)</label>
+                    <input type="text" id="regReferral" placeholder="Enter referral code">
+                </div>
+                <button class="btn-submit" onclick="goToPaymentStep()">Next / Pay Now</button>
+            </div>
+
+            <!-- STEP 2: Payment & UTR -->
+            <div id="stepPayment" style="display: none;">
+                <h3 id="payPackageTitle" style="color: #ec4899; font-size: 16px;">Package Name</h3>
+                <p style="font-size: 12px; color: #bbb;">Pay Amount: <b id="payAmount" style="color: #22c55e;">₹0</b></p>
+                
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=8474892800@fam&pn=Musaraf%20Ali" alt="UPI QR Code" class="qr-img">
+                
+                <div class="upi-box">8474892800@fam</div>
+                
+                <div class="form-group" style="margin-top: 10px;">
+                    <label>Enter 12-Digit UTR / Transaction ID</label>
+                    <input type="text" id="utrNumber" placeholder="e.g. 423456789012">
+                </div>
+                <button class="btn-submit" onclick="submitUTR()">Submit Payment</button>
+            </div>
+
+            <!-- STEP 3: Waiting Approval -->
+            <div id="stepWaiting" style="display: none;">
+                <div style="font-size: 35px; margin-bottom: 5px;">⏳</div>
+                <h3 style="color: #facc15; font-size: 15px; margin-bottom: 8px;">Payment Under Verification</h3>
+                <p style="font-size: 12px; color: #ccc;">Aapki details submit ho gayi hain. Admin verify karke aapka account approve kar dega.</p>
+            </div>
+
         </div>
     </div>
 
-    <script>
-        let coins = 0;
-        let earned = 0;
+    <footer>
+        <p>Contact Us: +91 8474892800</p>
+        <p>© 2026 SkillHub. All Rights Reserved.</p>
+    </footer>
 
-        // Adsgram Controller Setup (Block ID: 2452713)
-        let adController = window.Adsgram ? window.Adsgram.init({ blockId: "int-2452713" }) : null;
+    <!-- FIREBASE INTEGRATION SCRIPT -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
 
-        function watchAdAndEarn() {
-            document.getElementById("status").innerText = "Ad load ho raha hai...";
-            
-            if (adController) {
-                adController.show().then(() => {
-                    // Ad successfully dekh liya user ne
-                    addReward();
-                }).catch((result) => {
-                    // Agar ad show hone me koi issue aaye toh fallback se reward de do taaki user ka loss na ho
-                    console.log("Ad error:", result);
-                    addReward();
+        const firebaseConfig = {
+            apiKey: "AIzaSyCnij8CNipkPmn9cB8KBfafDPH7TH8typs",
+            authDomain: "skillhub-f5257.firebaseapp.com",
+            projectId: "skillhub-f5257",
+            storageBucket: "skillhub-f5257.firebasestorage.app",
+            messagingSenderId: "55000379443",
+            appId: "1:55000379443:web:a08602fa46c8c68eeab346",
+            measurementId: "G-9FT6VC08Q5"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let selectedPackage = '';
+        let selectedPrice = '';
+        let userData = {};
+
+        window.startFlow = function(pkgName, price) {
+            selectedPackage = pkgName;
+            selectedPrice = price;
+            document.getElementById('stepRegistration').style.display = 'block';
+            document.getElementById('stepPayment').style.display = 'none';
+            document.getElementById('stepWaiting').style.display = 'none';
+            document.getElementById('mainModal').style.display = 'flex';
+        }
+
+        window.goToPaymentStep = function() {
+            userData = {
+                firstName: document.getElementById('regFirstName').value,
+                lastName: document.getElementById('regLastName').value,
+                email: document.getElementById('regEmail').value,
+                phone: document.getElementById('regPhone').value,
+                address: document.getElementById('regAddress').value,
+                referral: document.getElementById('regReferral').value,
+                package: selectedPackage,
+                amount: selectedPrice,
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            };
+
+            if(!userData.firstName || !userData.phone) {
+                alert('Kripya Name aur Phone Number zaroor bharein!');
+                return;
+            }
+
+            document.getElementById('payPackageTitle').innerText = selectedPackage;
+            document.getElementById('payAmount').innerText = '₹' + selectedPrice;
+            document.getElementById('stepRegistration').style.display = 'none';
+            document.getElementById('stepPayment').style.display = 'block';
+        }
+
+        window.submitUTR = async function() {
+            const utr = document.getElementById('utrNumber').value;
+            if(!utr || utr.length < 6) {
+                alert('Kripya sahi UTR Number daalein!');
+                return;
+            }
+
+            userData.utrNumber = utr;
+
+            try {
+                await addDoc(collection(db, "users"), userData);
+                document.getElementById('stepPayment').style.display = 'none';
+                document.getElementById('stepWaiting').style.display = 'block';
+            } catch (e) {
+                console.error("Error: ", e);
+                alert("Data save karne mein error aaya.");
+            }
+        }
+
+        window.requestWithdrawal = async function() {
+            const amount = document.getElementById('withdrawAmount').value;
+            const upi = document.getElementById('withdrawUpi').value;
+
+            if(!amount || amount < 100) {
+                alert('Minimum withdrawal amount ₹100 hai.');
+                return;
+            }
+            if(!upi) {
+                alert('Kripya apni UPI ID daalein!');
+                return;
+            }
+
+            try {
+                await addDoc(collection(db, "withdrawals"), {
+                    userName: userData.firstName || 'User',
+                    phone: userData.phone || 'N/A',
+                    amount: amount,
+                    upiId: upi,
+                    status: 'pending',
+                    requestedAt: new Date().toISOString()
                 });
-            } else {
-                // Agar SDK load na ho toh direct timer ya reward de do
-                setTimeout(() => {
-                    addReward();
-                }, 1500);
-            }
+
+                alert('Withdrawal request submit ho gayi!');
+                document.getElementById('withdrawAmount').value = '';
+                document.getElementById('withdrawUpi').value = '';
+            } catch (e) {
+                alert("Withdrawal failed!");
+            <script>
+            window.demoApproveAdmin = function() {
+            closeModal();
+            // aapka baki JS code...
+            };
+    </script>
+</body>
+</htmlmePage').style.display = 'block';
         }
 
-        function addReward() {
-            coins += 10;
-            earned += 1;
-            document.getElementById("coinBalance").innerText = "Coins: " + coins + " 🪙";
-            document.getElementById("earnedCount").innerText = earned;
-            let percent = (earned / 10) * 100; // 10 ads par 100 coins/target complete
-            if(percent > 100) percent = 100;
-            document.getElementById("progressBar").style.width = percent + "%";
-            document.getElementById("status").innerText = "Success! Aapko 10 coins mil gaye hain! 🎉";
-        }
-
-        function withdrawCoins() {
-            if (coins < 100) {
-                alert("Withdraw ke liye kam se kam 100 coins hone zaroori hain! Aapke paas abhi " + coins + " coins hain.");
-            } else {
-                let channelUrl = prompt("Apna YouTube Channel ka Link (URL) yahan daalein:");
-                if (channelUrl && channelUrl.trim() !== "") {
-                    alert("Aapka YouTube channel successfully submit ho gaya hai! Withdraw process kiya ja raha hai.");
-                    coins = 0; // Coins reset kar sakte hain ya apne hisab se rakh sakte hain
-                    document.getElementById("coinBalance").innerText = "Coins: " + coins + " 🪙";
-                } else {
-                    alert("Kripya valid channel link enter karein!");
-                }
-            }
+        window.closeModal = function() {
+            document.getElementById('mainModal').style.display = 'none';
         }
     </script>
+</body>
+</html>
+       }
+
+        window.demoApproveAdmin = function() {
+            closeModal();
+            document.getElementById('homePage').style.display = 'none';
+            document.getElementById('dashUserName').innerText = userData.firstName || 'User';
+            document.getElementById('dashPkgName').innerText = selectedPackage || 'Starter';
+            document.getElementById('dashboardPage').style.display = 'block';
+        }
+
+        window.logout = function() {
+            document.getElementById('dashboardPage').style.display = 'none';
+            document.getElementById('homePage').style.display = 'block';
+        }
+
+        window.closeModal = function() {
+            document.getElementById('mainModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
+Name">User Name</h3>
+                <p>ID: <span id="dashUserId">SKILL789X</span></p>
+            </div>
+        </div>
+
+        <div class="rev-card bg-rev-1"><h2>₹0</h2><p>Today's Revenue</p><div class="view-row" onclick="alert('No earnings yet')"><span>View details</span><span>➔</span></div></div>
+        <div class="rev-card bg-rev-2"><h2>₹0</h2><p>7 Days Revenue</p><div class="view-row" onclick="alert('No earnings yet')"><span>View details</span><span>➔</span></div></div>
+        <div class="rev-card bg-rev-3"><h2>₹0</h2><p>30 Days Revenue</p><div class="view-row" onclick="alert('No earnings yet')"><span>View details</span><span>➔</span></div></div>
+        <div class="rev-card bg-rev-4"><h2>₹0</h2><p>All Time Revenue</p><div class="view-row" onclick="alert('No earnings yet')"><span>View details</span><span>➔</span></div></div>
+    </div>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div id="adminLoginView" class="hidden">
+        <header><div class="logo" style="color: #f59e0b;">Admin Login</div><button class="nav-btn" onclick="showHome()">Back</button></header>
+        <div class="form-box">
+            <div class="form-group"><label>Admin Username</label><input type="text" id="adminUser" class="form-control" placeholder="Username"></div>
+            <div class="form-group"><label>Password</label><input type="password" id="adminPass" class="form-control" placeholder="Password"></div>
+            <button class="buy-btn" style="width:100%; padding:12px; background: #f59e0b; color:#000;" onclick="verifyAdmin()">Login to Panel</button>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL VIEW -->
+    <div id="adminView" class="hidden">
+        <header>
+            <div class="logo" style="color: #f59e0b;">Admin Panel</div>
+            <button class="nav-btn" onclick="showHome()">Logout</button>
+        </header>
+        
+        <div class="admin-box">
+            <h3 style="font-size: 15px; margin-bottom: 10px; color: #f59e0b;">Pending Payment Approvals</h3>
+            <div id="adminPendingArea" style="background: #0c101b; padding: 12px; border-radius: 10px; font-size: 13px;">
+                <p id="noPendingText" style="color: #64748b;">No pending payments right now.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Left Sidebar Menu -->
+<div id="appSidebar" class="sidebar">
+    <div class="sidebar-header">
+        <h3>Menu</h3>
+        <button onclick="toggleSidebar()" style="background:none; border:none; color:#fff; font-size:18px; cursor:pointer;">✕</button>
+    </div>
+    <ul class="sidebar-links">
+        <li onclick="toggleSidebar();">🏠 Dashboard</li>
+        <li onclick="alert('My Courses: Access your video lectures here.')">📖 My Courses</li>
+        <li onclick="alert('Your Referral Link: https://skillhub.org/ref/SKILL789X')">🔗 My Referral Link</li>
+        <li onclick="alert('Withdrawal Request: Current Balance is ₹0')">💰 Withdrawal Request</li>
+        <li onclick="showHome(); toggleSidebar();">🚪 Logout</li>
+    </ul>
+</div>
+
+<script>
+    let registeredUser = { firstName: "", lastName: "", email: "", phone: "", address: "", password: "", package: "", price: 0, utr: "" };
+
+    function hideAll() {
+        document.getElementById('homeView').classList.add('hidden');
+        document.getElementById('registerView').classList.add('hidden');
+        document.getElementById('paymentView').classList.add('hidden');
+        document.getElementById('waitingView').classList.add('hidden');
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('dashboardView').classList.add('hidden');
+        document.getElementById('adminLoginView').classList.add('hidden');
+        document.getElementById('adminView').classList.add('hidden');
+    }
+
+    function showHome() { hideAll(); document.getElementById('homeView').classList.remove('hidden'); }
+    
+    function startCheckout(pkgName, pkgPrice) {
+        registeredUser.package = pkgName;
+        registeredUser.price = pkgPrice;
+        hideAll();
+        document.getElementById('registerView').classList.remove('hidden');
+        document.getElementById('regSelectedText').innerText = "Selected Package: " + pkgName + " (₹" + pkgPrice + ")";
+    }
+
+    function submitRegistration() {
+        let fName = document.getElementById('regFirstName').value;
+        let lName = document.getElementById('regLastName').value;
+        let email = document.getElementById('regEmail').value;
+        let phone = document.getElementById('regPhone').value;
+        let address = document.getElementById('regAddress').value;
+        let pass = document.getElementById('regPass').value;
+
+        if(!fName || !phone || !pass) {
+            alert('Please fill out First Name, Phone and Password!');
+            return;
+        }
+
+        registeredUser.firstName = fName;
+        registeredUser.lastName = lName;
+        registeredUser.email = email;
+        registeredUser.phone = phone;
+        registeredUser.address = address;
+        registeredUser.password = pass;
+
+        hideAll();
+        document.getElementById('paymentView').classList.remove('hidden');
+    }
+
+    function submitUTR() {
+        let utr = document.getElementById('utrInput').value;
+        if(!utr) {
+            alert('Please enter your UTR / Transaction ID!');
+            return;
+        }
+        registeredUser.utr = utr;
+
+        let pendingHtml = `
+            <p><b>Name:</b> ${registeredUser.firstName} ${registeredUser.lastName}</p>
+            <p><b>Phone:</b> ${registeredUser.phone}</p>
+            <p><b>Email:</b> ${registeredUser.email || 'N/A'}</p>
+            <p><b>Package:</b> ${registeredUser.package} (₹${registeredUser.price})</p>
+            <p><b>UTR:</b> ${registeredUser.utr}</p>
+            <button class="buy-btn" style="margin-top: 10px; padding: 6px 14px; font-size: 12px; background: #10b981;" onclick="approveUser()">Approve & Unlock Dashboard</button>
+        `;
+        document.getElementById('adminPendingArea').innerHTML = pendingHtml;
+
+        hideAll();
+        document.getElementById('waitingView').classList.remove('hidden');
+    }
+
+    function openLogin() {
+        hideAll();
+        document.getElementById('loginView').classList.remove('hidden');
+    }
+
+    function verifyUserLogin() {
+        let key = document.getElementById('loginUserKey').value;
+        let pass = document.getElementById('loginPassKey').value;
+        if((key === registeredUser.phone || key === registeredUser.email) && pass === registeredUser.password && registeredUser.password !== "") {
+            loadDashboard();
+        } else if(key === "demo" && pass === "1234") {
+            registeredUser.firstName = "Demo User";
+            registeredUser.package = "Starter Course";
+            loadDashboard();
+        } else {
+            alert('Invalid credentials or account not approved yet!');
+        }
+    }
+
+    function openAdminLogin() {
+        hideAll();
+        document.getElementById('adminLoginView').classList.remove('hidden');
+    }
+
+    function verifyAdmin() {
+        let u = document.getElementById('adminUser').value;
+        let p = document.getElementById('adminPass').value;
+        if(u === "admin" && p === "admin123") {
+            hideAll();
+            document.getElementById('adminView').classList.remove('hidden');
+        } else {
+            alert('Wrong credentials! Use: admin / admin123');
+        }
+    }
+
+    function approveUser() {
+        alert('Payment Approved Successfully!');
+        loadDashboard();
+    }
+
+    function loadDashboard() {
+        let fullName = registeredUser.firstName + (registeredUser.lastName ? " " + registeredUser.lastName : "");
+        document.getElementById('dashUserName').innerText = fullName;
+        let initial = fullName.charAt(0).toUpperCase();
+        document.getElementById('headerUserInitial').innerText = initial;
+        document.getElementById('dashUserInitialBig').innerText = initial;
+        document.getElementById('activePkgBadge').innerText = registeredUser.package;
+
+        hideAll();
+        document.getElementById('dashboardView').classList.remove('hidden');
+    }
+
+    function toggleSidebar() {
+        document.getElementById('appSidebar').classList.toggle('active');
+    }
+</script>
+
 </body>
 </html>
